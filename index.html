@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DOMPET PINTAR</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="logo">💰 DOMPET PINTAR</div>
+    <div class="sub">Catatan keuangan pribadi</div>
+    <div class="sub saldo-label">Total Saldo</div>
+    <div class="saldo" id="saldo">Rp 0</div>
+    <div class="grid">
+      <div class="mini">🔓 Bebas Pakai<br><b id="bebas">Rp 0</b></div>
+      <div class="mini">🔒 Terkunci<br><b id="terkunci">Rp 0</b></div>
+    </div>
+  </header>
+
+  <section id="home">
+    <div class="card">
+      <b>📊 Bulan Ini</b>
+      <div class="row"><span>➕ Pemasukan</span><b class="green" id="masuk"></b></div>
+      <div class="row"><span>➖ Pengeluaran</span><b class="red" id="keluar"></b></div>
+      <canvas id="chart" width="320" height="150" aria-label="Grafik pemasukan dan pengeluaran"></canvas>
+    </div>
+    <div class="card">
+      <b>💊 Anggaran</b>
+      <div class="bar"><div class="fill" id="barAnggaran"></div></div>
+      <p id="infoAnggaran"></p>
+      <input id="anggaran" type="number" min="0" placeholder="Isi anggaran" aria-label="Anggaran">
+      <button onclick="db.anggaran = +document.getElementById('anggaran').value || 0; save()">Simpan Anggaran</button>
+    </div>
+    <div class="card">
+      <b>🧾 Transaksi Terbaru</b>
+      <input id="cari" placeholder="🔍 Cari transaksi" oninput="render()" aria-label="Cari transaksi">
+      <div id="list"></div>
+    </div>
+  </section>
+
+  <section id="tambah" hidden>
+    <div class="card">
+      <b>➕ Tambah Transaksi</b>
+      <select id="jenis" aria-label="Jenis transaksi"><option value="keluar">➖ Pengeluaran</option><option value="masuk">➕ Pemasukan</option></select>
+      <input id="nominal" type="number" min="1" placeholder="Nominal" aria-label="Nominal">
+      <select id="kategori" aria-label="Kategori"><option>🍜 Makanan</option><option>🚌 Transportasi</option><option>🛒 Kebutuhan</option><option>🎮 Hiburan</option><option>🧾 Tagihan</option><option>💼 Gaji</option><option>📦 Lainnya</option></select>
+      <input id="catatan" placeholder="Catatan" aria-label="Catatan">
+      <input id="tanggal" type="date" aria-label="Tanggal transaksi">
+      <button onclick="tambah()">💾 Simpan</button>
+    </div>
+  </section>
+
+  <section id="target" hidden>
+    <div class="card">
+      <b>🎯 Tabungan</b>
+      <p id="infoTabungan"></p>
+      <div class="bar"><div class="fill" id="barTabungan"></div></div>
+      <input id="targetTabungan" type="number" min="0" placeholder="Target tabungan" aria-label="Target tabungan">
+      <input id="isiTabungan" type="number" placeholder="Tambah / kurangi tabungan" aria-label="Perubahan tabungan">
+      <button onclick="simpanTabungan()">Simpan Tabungan</button>
+    </div>
+    <div class="card">
+      <b>🔒 Kunci Uang</b>
+      <p><small>Hanya penanda di aplikasi, bukan blokir bank.</small></p>
+      <input id="kunci" type="number" min="0" placeholder="Nominal dikunci" aria-label="Nominal dikunci">
+      <button onclick="db.kunci = +document.getElementById('kunci').value || 0; save()">🔒 Kunci</button>
+    </div>
+    <div class="card">
+      <b>💳 Utang / Cicilan</b>
+      <div id="listUtang"></div>
+      <input id="namaUtang" placeholder="Nama utang" aria-label="Nama utang">
+      <input id="nominalUtang" type="number" min="1" placeholder="Nominal" aria-label="Nominal utang">
+      <input id="tempo" type="date" aria-label="Tanggal jatuh tempo">
+      <button onclick="tambahUtang()">Tambah Utang</button>
+    </div>
+  </section>
+
+  <section id="laporan" hidden>
+    <div class="card">
+      <b>📄 Laporan</b>
+      <div id="laporanIsi"></div>
+      <button onclick="window.print()">🖨️ Cetak / PDF</button>
+      <button onclick="backup()">💾 Backup</button>
+      <input type="file" accept="application/json,.json" onchange="restore(event)" aria-label="Pulihkan backup">
+      <button class="danger" onclick="if (confirm('Hapus semua data?')) { localStorage.removeItem('dompetPintar2'); location.reload(); }">🗑️ Reset Data</button>
+    </div>
+  </section>
+
+  <button class="fab" onclick="show('tambah')" aria-label="Tambah transaksi">+</button>
+  <nav aria-label="Navigasi utama">
+    <button onclick="show('home')">🏠<br>Home</button>
+    <button onclick="show('tambah')">➕<br>Tambah</button>
+    <button onclick="show('target')">🎯<br>Target</button>
+    <button onclick="show('laporan')">📊<br>Laporan</button>
+  </nav>
+  <script src="script.js"></script>
+</body>
+</html>
